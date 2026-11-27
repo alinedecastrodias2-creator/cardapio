@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio de procedimentos</title>
+  <meta name="description" content="Cardápio interativo de procedimentos estéticos.">
+  <meta name="theme-color" content="#F8F5F0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300..700;1,300..500&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="questionario.css">
+  <link rel="stylesheet" href="descanso.css">
+  <link rel="stylesheet" href="equipe.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topo">
+      <div class="marca" id="marca">
+        <img class="marca-monograma" src="logos/monograma-vinho.svg" alt="">
+        <div class="marca-textos">
+          <h1 class="marca-nome"><img src="logos/nome-vinho.svg" alt="Dra. Mariana Amalia"></h1>
+          <p class="frase" id="frase"></p>
+        </div>
+      </div>
+      <button class="botao-quiz" id="abrirQuiz" type="button">
+        <span class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></svg>
+        </span>
+        Descobrir meu procedimento
+      </button>
+    </header>
+
+    <nav class="abas" aria-label="Categorias">
+      <div class="abas-trilho" id="abasTrilho">
+        <div class="abas-lista" role="tablist" id="abas"></div>
+        <div class="abas-lista abas-ativa" aria-hidden="true" inert id="abasAtiva"></div>
+      </div>
+    </nav>
+
+    <main class="grade-area" id="gradeArea">
+      <ul class="grade" id="grade" role="tabpanel"></ul>
+    </main>
+  </div>
+
+  <section class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Descobrir meu procedimento" hidden>
+    <div class="quiz-barra">
+      <button class="quiz-voltar" id="quizVoltar" type="button">Sair</button>
+      <div class="quiz-progresso" aria-hidden="true"><div id="quizProgresso"></div></div>
+      <button class="fechar" id="quizFechar" type="button" aria-label="Fechar questionário">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="quiz-palco" id="quizPalco"></div>
+  </section>
+
+  <section class="descanso" id="descanso" aria-label="Destaques da clínica" hidden>
+    <div class="descanso-slides" id="descansoSlides"></div>
+    <div class="descanso-rodape">
+      <div class="descanso-marca-grupo">
+        <img class="descanso-logo" src="logos/completa-creme.svg" alt="Dra. Mariana Amalia">
+        <div class="descanso-pontos" id="descansoPontos" aria-hidden="true"></div>
+      </div>
+      <div class="descanso-chamada">
+        <span class="descanso-seta" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="descanso-texto-chamada" id="descansoChamada"></p>
+        <span class="descanso-alca" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="fundo" id="fundo" hidden></div>
+  <aside class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="painelTitulo" hidden>
+    <div class="painel-pega" aria-hidden="true"></div>
+    <button class="fechar" id="fechar" type="button" aria-label="Fechar detalhes">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="painel-rolagem" id="painelConteudo"></div>
+  </aside>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+  <script src="questionario.js"></script>
+  <script src="descanso.js"></script>
+  <script src="equipe.js"></script>
+</body>
+</html>
