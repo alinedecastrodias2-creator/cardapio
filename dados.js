@@ -43,6 +43,7 @@ window.CARDAPIO = {
 
   // Depois deste tempo sem toques, o cardápio fecha o que estiver aberto,
   // volta para a primeira aba e mostra a tela de descanso. Use 0 para desligar.
+  // Em celulares isso não acontece, para não interromper quem está lendo.
   inatividadeSegundos: 90,
 
   // Tela de descanso: passa os destaques em tela cheia para chamar a
@@ -70,6 +71,7 @@ window.CARDAPIO = {
 
   // Modo quiosque: tela cheia, botão voltar bloqueado, sem zoom e sem o
   // menu do toque longo. Dá para pausar pela área da equipe.
+  // Vale só para tablets e computadores; em celulares fica sempre desligado.
   quiosque: { ativo: true },
 
   categorias: [

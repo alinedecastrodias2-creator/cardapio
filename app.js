@@ -327,7 +327,12 @@
   })();
 
   // ---------- inatividade: volta ao início ----------
-  if (D.inatividadeSegundos > 0) {
+  // Celular: quem abre o link no próprio telefone não deve ser interrompido
+  // pela volta automática nem travado pelo modo quiosque (isso é só do tablet).
+  const celular = Math.min(screen.width, screen.height) < 600;
+  document.documentElement.classList.toggle("celular", celular);
+
+  if (D.inatividadeSegundos > 0 && !celular) {
     let timer;
     const reiniciar = () => {
       clearTimeout(timer);
@@ -350,7 +355,7 @@
   document.fonts && document.fonts.ready.then(posicionarIndicador);
   new ResizeObserver(posicionarIndicador).observe(el.abas);
 
-  window.CardapioApp = { abrirDetalhes, fecharDetalhes, midia, formatarPreco, esc, atualizarInert };
+  window.CardapioApp = { abrirDetalhes, fecharDetalhes, midia, formatarPreco, esc, atualizarInert, celular };
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     addEventListener("load", () => navigator.serviceWorker.register("sw.js"));

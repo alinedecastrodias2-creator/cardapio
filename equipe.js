@@ -97,7 +97,7 @@
     setTimeout(() => { if (!history.state) history.pushState({ quiosque: true }, ""); }, 0);
   });
 
-  if (quiosqueConfigurado && ler(CHAVE_PAUSA) !== "1") ligarQuiosque();
+  if (quiosqueConfigurado && !App.celular && ler(CHAVE_PAUSA) !== "1") ligarQuiosque();
 
   // ---------- camadas da equipe ----------
   const camada = document.createElement("div");
@@ -261,7 +261,7 @@
 
           <section class="equipe-secao equipe-ajustes">
             <h3>Modo quiosque</h3>
-            ${quiosqueConfigurado ? `
+            ${quiosqueConfigurado && App.celular ? `<p>Desligado neste aparelho: em celulares o modo quiosque e a volta automática para a tela de descanso não funcionam, para não atrapalhar quem abre o link no próprio telefone.</p>` : quiosqueConfigurado ? `
               <p>${quiosque ? "Ligado: tela cheia, botão voltar bloqueado e sem zoom." : "Pausado neste tablet. Ligue de novo antes de deixar o tablet com as clientes."}</p>
               <button type="button" class="botao-secundario alternar-quiosque">${quiosque ? "Pausar modo quiosque" : "Ligar modo quiosque"}</button>
             ` : `<p>Desligado no arquivo de dados (quiosque.ativo).</p>`}

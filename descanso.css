@@ -117,7 +117,26 @@
   padding: 28px clamp(28px, 6vw, 80px) calc(32px + env(safe-area-inset-bottom));
   background: linear-gradient(0deg, rgba(58, 8, 30, 0.78), transparent);
 }
-.descanso-logo { height: clamp(56px, 7vw, 78px); width: auto; }
+/* logo no canto superior esquerdo, sobre uma sombra suave para ler bem em cima da foto */
+.descanso::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(140px, 22vh, 220px);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(58, 8, 30, 0.6), transparent);
+}
+.descanso-logo {
+  position: absolute;
+  z-index: 2;
+  top: calc(clamp(22px, 4vw, 44px) + env(safe-area-inset-top));
+  left: clamp(24px, 6vw, 80px);
+  height: clamp(44px, 6vw, 72px);
+  width: auto;
+}
 .descanso-marca {
   margin: 0;
   font-size: 22px;
@@ -184,8 +203,22 @@
   .slide-texto { grid-column: 1; grid-row: 2; align-self: start; padding: 0 clamp(28px, 6vw, 64px) 0; }
   .slide-nome { max-width: 14ch; font-size: clamp(48px, 10vw, 104px); }
   .slide.promo .slide-nome { max-width: 16ch; font-size: clamp(40px, 8vw, 84px); }
-  .descanso-rodape { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
-  .descanso-marca-grupo { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .descanso-rodape { justify-content: center; padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 600px) {
+  .slide { grid-template-rows: 44% 56%; }
+  .slide-texto { padding: 0 24px; }
+  .slide-rotulo { margin-bottom: 10px; font-size: 14px; }
+  .slide-nome { font-size: clamp(34px, 10vw, 48px); line-height: 1; }
+  .slide.promo .slide-nome { font-size: clamp(30px, 8.4vw, 40px); }
+  .slide-resumo { margin-top: 12px; font-size: 16px; }
+  .slide-preco { margin-top: 16px; }
+  .slide-preco .preco { font-size: 28px; }
+  .descanso-rodape { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+  .descanso-chamada { width: calc(100% - 48px); }
+  .descanso-texto-chamada { white-space: normal; font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
