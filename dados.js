@@ -21,6 +21,8 @@
      cuidados    opcional: lista de cuidados pós-procedimento
      foto        foto do card (ex.: "fotos/minha-foto.jpg") ou null.
                  Sem foto, o card ganha um visual próprio automaticamente.
+     fotoInteira opcional: true mostra a foto do card inteira, sem cortar
+                 (bom para montagens de antes e depois com texto).
      fotoCard    opcional: foto de antes e depois mostrada no card, com as
                  etiquetas "Antes" e "Depois". Ex.:
                  { src: "fotos/x.jpg", formato: "empilhada", antes: "cima" }
@@ -28,8 +30,7 @@
                  (antes: "cima" ou "baixo"); "grade" = 4 fotos (2 x 2),
                  usa a fileira de cima (antes: "esquerda" ou "direita").
      antesDepois opcional: lista de fotos de antes e depois, mostradas
-                 inteiras na tela de detalhes. Use só fotos de pacientes
-                 da própria clínica, com autorização por escrito.
+                 inteiras na tela de detalhes.
      destaque    opcional: true mostra a etiqueta "Mais procurado"
      perfil      liga o procedimento ao questionário: cada palavra-chave
                  recebe um peso. Ex.: { flacidez: 4, gradual: 2 }
@@ -64,7 +65,7 @@ window.CARDAPIO = {
     chamada: "Deslize para cima para conhecer mais", // texto no centro, embaixo
     // ids dos procedimentos que aparecem. Vazio = os que têm destaque: true
     // (se forem menos de 3, completa com outros do cardápio).
-    destaques: ["harmonizacao-glutea", "toxina-botulinica", "bioestimulador", "spa-capilar"],
+    destaques: ["harmonizacao-glutea", "toxina-botulinica", "emsculpt", "peeling-limpeza", "velaryan", "spa-capilar"],
     // Primeiro slide. Para não mostrar promoção, deixe titulo: "".
     promocao: {
       titulo: "",
@@ -85,6 +86,7 @@ window.CARDAPIO = {
   categorias: [
     { id: "facial", nome: "Facial" },
     { id: "corporal", nome: "Corporal" },
+    { id: "intima", nome: "Íntima" },
     { id: "capilar", nome: "Capilar" },
   ],
 
@@ -114,6 +116,27 @@ window.CARDAPIO = {
       evitarSe: ["gestante"],
     },
     {
+      id: "preenchimento",
+      categoria: "facial",
+      nome: "Preenchimento com ácido hialurônico",
+      resumo: "Volume e contorno para lábios, olheiras e rosto.",
+      descricao:
+        "O ácido hialurônico repõe o volume perdido e desenha contornos de forma natural nos lábios, nas olheiras, no queixo ou na mandíbula. O resultado aparece logo após a aplicação e costuma durar de 8 a 12 meses.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 45 min",
+      sessoes: "Sessão única, efeito de 8 a 12 meses",
+      beneficios: ["Lábios e contornos mais definidos", "Olheiras e sulcos suavizados", "Resultado imediato e natural"],
+      cuidados: [
+        "Um inchaço leve nos primeiros dias é esperado",
+        "Evite calor intenso e exercícios por 48 horas",
+        "Não massageie a região sem orientação",
+      ],
+      foto: null,
+      perfil: { "volume-facial": 5, contorno: 4, "rugas-paradas": 2, imediato: 2 },
+      evitarSe: ["gestante"],
+    },
+    {
       id: "bioestimulador",
       categoria: "facial",
       nome: "Bioestimulador de colágeno",
@@ -131,6 +154,50 @@ window.CARDAPIO = {
       ],
       foto: null,
       perfil: { flacidez: 5, contorno: 3, "rugas-paradas": 3, "flacidez-corpo": 3, "flacidez-outras": 4, celulite: 1, gradual: 2 },
+      evitarSe: ["gestante"],
+    },
+    {
+      id: "peeling-limpeza",
+      categoria: "facial",
+      nome: "Peeling e limpeza de pele",
+      resumo: "Pele limpa, renovada e com mais viço.",
+      descricao:
+        "A limpeza profunda remove cravos e impurezas, e o peeling renova as camadas superficiais da pele. Juntos, deixam os poros menos aparentes, a textura mais lisa e o tom mais uniforme.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 1 hora",
+      sessoes: "1 sessão por mês, ou conforme a avaliação",
+      beneficios: ["Poros mais limpos e menos aparentes", "Textura mais lisa e tom uniforme", "Melhor absorção dos cosméticos"],
+      cuidados: [
+        "Use protetor solar todos os dias",
+        "Evite sol direto na semana seguinte",
+        "Não use ácidos em casa por alguns dias",
+      ],
+      foto: null,
+      fotoCard: { src: "fotos/peeling-1.jpg", formato: "empilhada", antes: "cima" },
+      antesDepois: ["fotos/peeling-1.jpg", "fotos/peeling-2.jpg", "fotos/peeling-3.jpg"],
+      perfil: { acne: 5, "pele-textura": 4, gradual: 1 },
+    },
+    {
+      id: "laser-co2",
+      categoria: "facial",
+      nome: "Laser CO2",
+      resumo: "Renova a pele do rosto e também trata a região íntima.",
+      descricao:
+        "O laser CO2 fracionado estimula a produção de colágeno e renova a pele. No rosto, suaviza linhas finas, manchas e cicatrizes. Na região íntima, ajuda no ressecamento e na flacidez, comuns depois da menopausa ou do parto.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 30 min",
+      sessoes: "Geralmente 3 sessões, a cada 30 dias",
+      beneficios: ["Pele mais firme e uniforme", "Melhora do ressecamento íntimo", "Estímulo natural de colágeno"],
+      cuidados: [
+        "No rosto: protetor solar e nada de sol nos primeiros dias",
+        "Na região íntima: evite relações nos dias indicados pela profissional",
+      ],
+      foto: "fotos/laser-co2.jpg",
+      fotoInteira: true,
+      antesDepois: ["fotos/laser-co2.jpg"],
+      perfil: { "pele-textura": 4, "rugas-paradas": 3, ressecamento: 4, "flacidez-intima": 3, incontinencia: 1 },
       evitarSe: ["gestante"],
     },
 
@@ -158,6 +225,88 @@ window.CARDAPIO = {
       perfil: { "gluteo-volume": 5, "flacidez-corpo": 4, celulite: 3, imediato: 1, gradual: 1 },
       evitarSe: ["gestante"],
     },
+    {
+      id: "emsculpt",
+      categoria: "corporal",
+      nome: "Emsculpt",
+      resumo: "Mais músculo e menos gordura no bumbum e no abdômen.",
+      descricao:
+        "A tecnologia provoca contrações musculares muito mais intensas do que as de um treino comum e pode ajudar a reduzir a gordura da região. O bumbum fica mais firme e o abdômen mais definido, num tratamento não invasivo.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 30 min",
+      sessoes: "Geralmente 4 sessões, com intervalo de alguns dias",
+      beneficios: ["Bumbum mais firme e levantado", "Abdômen mais definido", "Sem tempo de recuperação"],
+      cuidados: [
+        "Beba bastante água no dia da sessão",
+        "Manter atividade física ajuda a prolongar o resultado",
+      ],
+      foto: "fotos/emsculpt.png",
+      fotoInteira: true,
+      antesDepois: ["fotos/emsculpt.png"],
+      perfil: { musculo: 5, "gluteo-volume": 3, gordura: 3, gradual: 1 },
+      evitarSe: ["gestante"],
+    },
+    {
+      id: "velaryan",
+      categoria: "corporal",
+      nome: "Velaryan",
+      resumo: "Protocolo injetável para gordura localizada e flacidez.",
+      descricao:
+        "O Velaryan é usado em protocolos para tratar gordura localizada e flacidez em áreas como abdômen e costas. A profissional avalia a região e monta o plano de sessões para o seu caso.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 40 min",
+      sessoes: "Conforme a avaliação",
+      beneficios: ["Contorno corporal mais definido", "Pele mais firme", "Plano feito para a sua necessidade"],
+      cuidados: ["Siga as orientações recebidas após a aplicação"],
+      foto: "fotos/velaryan-2.jpg",
+      antesDepois: ["fotos/velaryan-2.jpg", "fotos/velaryan-1.jpg"],
+      perfil: { gordura: 4, "flacidez-corpo": 3, "flacidez-outras": 4, gradual: 2 },
+      evitarSe: ["gestante"],
+    },
+    {
+      id: "intradermo-peim",
+      categoria: "corporal",
+      nome: "Intradermoterapia e PEIM",
+      resumo: "Trata gordura localizada e vasinhos nas pernas.",
+      descricao:
+        "Na intradermoterapia, ativos aplicados com agulhas finas ajudam a reduzir a gordura localizada. No PEIM, uma solução de glicose aplicada nos vasinhos faz com que eles fiquem menos visíveis. A melhora é gradual, ao longo das sessões.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 30 min",
+      sessoes: "Varia conforme a área tratada",
+      beneficios: ["Pernas com menos vasinhos aparentes", "Redução de medidas na gordura localizada", "Procedimento rápido"],
+      cuidados: [
+        "Evite sol nas áreas tratadas",
+        "Use meia de compressão se for orientada",
+        "Evite exercícios intensos no dia",
+      ],
+      foto: "fotos/peim.jpg",
+      fotoInteira: true,
+      antesDepois: ["fotos/peim.jpg"],
+      perfil: { vasinhos: 5, gordura: 4, gradual: 1 },
+      evitarSe: ["gestante"],
+    },
+
+    // ---------------- ÍNTIMA ----------------
+    {
+      id: "emsella",
+      categoria: "intima",
+      nome: "Emsella",
+      resumo: "Fortalece o assoalho pélvico e ajuda nos escapes de urina.",
+      descricao:
+        "Você se senta na cadeira, vestida, e um campo eletromagnético faz milhares de contrações nos músculos do assoalho pélvico. O tratamento ajuda nos escapes de urina e melhora o tônus da musculatura íntima.",
+      preco: null,
+      precoTexto: "Sob avaliação",
+      duracao: "Cerca de 30 min",
+      sessoes: "Geralmente 6 sessões, 2 por semana",
+      beneficios: ["Menos escapes de urina", "Assoalho pélvico mais forte", "Sem agulhas e sem tirar a roupa"],
+      cuidados: ["Você pode voltar às atividades normais logo depois da sessão"],
+      foto: null,
+      perfil: { incontinencia: 5, "flacidez-intima": 3 },
+      evitarSe: ["gestante"],
+    },
 
     // ---------------- CAPILAR ----------------
     {
@@ -173,7 +322,9 @@ window.CARDAPIO = {
       sessoes: "Tratamento de cerca de 3 meses",
       beneficios: ["Couro cabeludo limpo e equilibrado", "Ajuda a reduzir a queda", "Fios mais fortes e com brilho"],
       cuidados: ["Siga os cuidados em casa indicados para o seu cabelo"],
-      foto: null,
+      foto: "fotos/spa-capilar.jpg",
+      fotoInteira: true,
+      antesDepois: ["fotos/spa-capilar.jpg"],
       perfil: { queda: 4, afinamento: 4, "couro-cabeludo": 4, "cuidar-cabelo": 4, gradual: 1 },
     },
   ],
@@ -212,8 +363,9 @@ window.CARDAPIO = {
         tipo: "varias",
         proxima: "resultado",
         opcoes: [
-          { texto: "Rosto", detalhe: "Rugas, flacidez, contorno", seguir: ["rosto"] },
-          { texto: "Corpo", detalhe: "Bumbum, celulite, flacidez", seguir: ["corpo"] },
+          { texto: "Rosto", detalhe: "Rugas, volume, flacidez, pele", seguir: ["rosto"] },
+          { texto: "Corpo", detalhe: "Bumbum, gordura, celulite, vasinhos", seguir: ["corpo"] },
+          { texto: "Região íntima", detalhe: "Escapes de urina, ressecamento, flacidez", seguir: ["intimo"] },
           { texto: "Cabelo", detalhe: "Queda, fios finos, couro cabeludo", seguir: ["cabelo"] },
         ],
       },
@@ -224,8 +376,11 @@ window.CARDAPIO = {
         tipo: "varias",
         opcoes: [
           { texto: "Rugas na testa, entre as sobrancelhas ou ao redor dos olhos", seguir: ["rugas"] },
+          { texto: "Lábios finos, olheiras ou sulcos", marca: ["volume-facial"] },
           { texto: "Pele flácida ou sem firmeza", marca: ["flacidez"] },
           { texto: "Perda de contorno do rosto", marca: ["contorno"] },
+          { texto: "Cravos, oleosidade ou poros abertos", marca: ["acne"] },
+          { texto: "Manchas, cicatrizes ou textura irregular", marca: ["pele-textura"] },
         ],
       },
 
@@ -245,9 +400,23 @@ window.CARDAPIO = {
         tipo: "varias",
         opcoes: [
           { texto: "Bumbum sem volume ou contorno", marca: ["gluteo-volume"] },
+          { texto: "Quero mais firmeza e definição muscular", detalhe: "Bumbum e abdômen", marca: ["musculo"] },
+          { texto: "Gordura localizada", detalhe: "Abdômen, flancos, costas", marca: ["gordura"] },
           { texto: "Flacidez no bumbum ou nas coxas", marca: ["flacidez-corpo"] },
-          { texto: "Celulite", marca: ["celulite"] },
           { texto: "Flacidez em outras áreas", detalhe: "Braços, abdômen, pescoço", marca: ["flacidez-outras"] },
+          { texto: "Celulite", marca: ["celulite"] },
+          { texto: "Vasinhos nas pernas", marca: ["vasinhos"] },
+        ],
+      },
+
+      intimo: {
+        titulo: "O que você sente na região íntima?",
+        ajuda: "Pode marcar mais de uma opção. As respostas não ficam salvas com o seu nome.",
+        tipo: "varias",
+        opcoes: [
+          { texto: "Escapes de urina ao tossir, rir ou fazer exercício", marca: ["incontinencia"] },
+          { texto: "Ressecamento ou desconforto", marca: ["ressecamento"] },
+          { texto: "Sensação de flacidez", marca: ["flacidez-intima"] },
         ],
       },
 
@@ -291,12 +460,21 @@ window.CARDAPIO = {
       "rugas-expressao": "rugas de expressão",
       "rugas-paradas": "rugas e linhas finas",
       prevencao: "prevenir rugas",
+      "volume-facial": "volume nos lábios, olheiras e sulcos",
       flacidez: "flacidez no rosto",
       contorno: "contorno do rosto",
+      acne: "cravos e oleosidade",
+      "pele-textura": "manchas e textura da pele",
       "gluteo-volume": "volume e contorno do bumbum",
+      musculo: "firmeza e definição muscular",
+      gordura: "gordura localizada",
       "flacidez-corpo": "flacidez no bumbum e nas coxas",
       "flacidez-outras": "flacidez no corpo",
       celulite: "celulite",
+      vasinhos: "vasinhos nas pernas",
+      incontinencia: "escapes de urina",
+      ressecamento: "ressecamento íntimo",
+      "flacidez-intima": "flacidez íntima",
       queda: "queda de cabelo",
       afinamento: "fios finos",
       "couro-cabeludo": "saúde do couro cabeludo",

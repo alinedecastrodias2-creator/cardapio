@@ -68,7 +68,7 @@
   function midia(p) {
     if (p.fotoCard && p.fotoCard.src) return comparacao(p);
     if (!p.foto) return monograma(p);
-    return `<img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" data-id="${esc(p.id)}">`;
+    return `<img${p.fotoInteira ? ' class="inteira"' : ""} src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" data-id="${esc(p.id)}">`;
   }
 
   // Foto que não carrega vira o visual alternativo

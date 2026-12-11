@@ -2,7 +2,7 @@
    Sempre que mudar dados.js, fotos ou o visual, aumente a VERSAO
    para os tablets baixarem tudo de novo. Novas fotos também entram
    na lista ARQUIVOS (ou são guardadas na primeira vez que aparecem). */
-const VERSAO = 12;
+const VERSAO = 13;
 const CACHE = `cardapio-v${VERSAO}`;
 const CACHE_FONTES = "cardapio-fontes";
 
@@ -30,6 +30,15 @@ const ARQUIVOS = [
   "fotos/botox-entre-sobrancelhas.jpg",
   "fotos/botox-olhos.jpg",
   "fotos/harmonizacao-glutea.jpg",
+  "fotos/spa-capilar.jpg",
+  "fotos/laser-co2.jpg",
+  "fotos/peim.jpg",
+  "fotos/peeling-1.jpg",
+  "fotos/peeling-2.jpg",
+  "fotos/peeling-3.jpg",
+  "fotos/velaryan-1.jpg",
+  "fotos/velaryan-2.jpg",
+  "fotos/emsculpt.png",
 ];
 
 self.addEventListener("install", (e) => {

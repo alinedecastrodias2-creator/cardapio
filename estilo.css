@@ -448,6 +448,14 @@ img { display: block; -webkit-user-drag: none; }
   background: none;
   border: 2px solid var(--vinho);
 }
+/* montagens de antes e depois com texto: mostradas inteiras, sem cortar */
+.card-midia img.inteira,
+.det-midia img.inteira,
+.slide-midia img.inteira {
+  object-fit: contain;
+  background: var(--creme);
+}
+
 /* antes e depois no card: duas metades lado a lado, sempre cobrindo o espaço */
 .comparacao {
   position: absolute;
