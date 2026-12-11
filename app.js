@@ -188,6 +188,21 @@
     return `<section class="det-secao ${classe}"><h3>${titulo}</h3><ul>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></section>`;
   }
 
+  // Fotos de antes e depois: aparecem inteiras, uma ao lado da outra,
+  // e passam para o lado com o dedo quando são mais de uma
+  function galeria(p) {
+    const fotos = (p.antesDepois || []).filter(Boolean);
+    if (!fotos.length) return "";
+    return `
+      <section class="det-secao det-galeria">
+        <h3>Antes e depois</h3>
+        <div class="galeria-trilho${fotos.length > 1 ? " varias" : ""}">
+          ${fotos.map((f, i) => `<figure class="galeria-item"><img src="${esc(f)}" alt="Antes e depois de ${esc(p.nome)}, foto ${i + 1} de ${fotos.length}" loading="lazy" decoding="async"></figure>`).join("")}
+        </div>
+        <p class="galeria-nota">${fotos.length > 1 ? "Deslize para ver mais. " : ""}Os resultados variam de pessoa para pessoa.</p>
+      </section>`;
+  }
+
   function renderDetalhes(p) {
     const fatos = [
       p.duracao && `<div><dt>Duração</dt><dd>${esc(p.duracao)}</dd></div>`,
@@ -205,6 +220,7 @@
         </div>
         ${p.descricao ? `<p class="det-texto">${esc(p.descricao)}</p>` : ""}
         ${lista("Benefícios", p.beneficios)}
+        ${galeria(p)}
         ${lista("Cuidados depois", p.cuidados, "cuidados")}
         <p class="det-nota">Valores e número de sessões podem variar após avaliação.${D.clinica.whatsapp ? ` WhatsApp: ${esc(D.clinica.whatsapp)}` : ""}</p>
       </div>`;
