@@ -21,6 +21,12 @@
      cuidados    opcional: lista de cuidados pós-procedimento
      foto        foto do card (ex.: "fotos/minha-foto.jpg") ou null.
                  Sem foto, o card ganha um visual próprio automaticamente.
+     fotoCard    opcional: foto de antes e depois mostrada no card, com as
+                 etiquetas "Antes" e "Depois". Ex.:
+                 { src: "fotos/x.jpg", formato: "empilhada", antes: "cima" }
+                 formato "empilhada" = uma foto em cima da outra
+                 (antes: "cima" ou "baixo"); "grade" = 4 fotos (2 x 2),
+                 usa a fileira de cima (antes: "esquerda" ou "direita").
      antesDepois opcional: lista de fotos de antes e depois, mostradas
                  inteiras na tela de detalhes. Use só fotos de pacientes
                  da própria clínica, com autorização por escrito.
@@ -102,7 +108,8 @@ window.CARDAPIO = {
         "Não massageie a região tratada",
       ],
       foto: null,
-      antesDepois: ["fotos/botox-testa.jpg", "fotos/botox-entre-sobrancelhas.jpg", "fotos/botox-olhos.jpg"],
+      fotoCard: { src: "fotos/botox-entre-sobrancelhas.jpg", formato: "empilhada", antes: "cima" },
+      antesDepois: ["fotos/botox-entre-sobrancelhas.jpg", "fotos/botox-testa.jpg", "fotos/botox-olhos.jpg"],
       perfil: { "rugas-expressao": 5, prevencao: 4, "rugas-paradas": 2 },
       evitarSe: ["gestante"],
     },
@@ -146,6 +153,7 @@ window.CARDAPIO = {
         "Depois de liberada, a musculação ajuda a manter o resultado",
       ],
       foto: null,
+      fotoCard: { src: "fotos/harmonizacao-glutea.jpg", formato: "grade", antes: "esquerda" },
       antesDepois: ["fotos/harmonizacao-glutea.jpg"],
       perfil: { "gluteo-volume": 5, "flacidez-corpo": 4, celulite: 3, imediato: 1, gradual: 1 },
       evitarSe: ["gestante"],

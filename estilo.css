@@ -448,6 +448,41 @@ img { display: block; -webkit-user-drag: none; }
   background: none;
   border: 2px solid var(--vinho);
 }
+/* antes e depois no card: duas metades lado a lado, sempre cobrindo o espaço */
+.comparacao {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--creme);
+}
+.comp-lado {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+.comp-celula {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--r)));
+  aspect-ratio: var(--r);
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+}
+.comp-rotulo {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.92);
+  color: var(--vinho);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 /* antes e depois: fotos inteiras, lado a lado, passando com o dedo */
 .galeria-trilho {
   display: flex;

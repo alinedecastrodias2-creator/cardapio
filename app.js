@@ -47,7 +47,26 @@
     return `<div class="monograma" style="--h:${h}" aria-hidden="true"><span>${esc(palavra)}</span></div>`;
   }
 
+  // Antes e depois lado a lado, a partir de uma foto que já vem montada:
+  // "empilhada" = antes e depois um em cima do outro;
+  // "grade" = quatro fotos (2 x 2); usa a fileira de cima, antes à esquerda.
+  function comparacao(p) {
+    const c = p.fotoCard;
+    const grade = c.formato === "grade";
+    const r = grade ? 0.565 : 1.129; // proporção de cada pedaço da foto
+    const tamanho = grade ? "200% 200%" : "100% 200%";
+    let [antes, depois] = grade ? ["0% 0%", "100% 0%"] : ["0% 0%", "0% 100%"];
+    if (c.antes === "baixo" || c.antes === "direita") [antes, depois] = [depois, antes];
+    const lado = (posicao, rotulo) => `
+      <div class="comp-lado">
+        <div class="comp-celula" style="background-image:url('${esc(c.src)}');background-size:${tamanho};background-position:${posicao}"></div>
+        <span class="comp-rotulo">${rotulo}</span>
+      </div>`;
+    return `<div class="comparacao" style="--r:${r}" role="img" aria-label="Antes e depois de ${esc(p.nome)}">${lado(antes, "Antes")}${lado(depois, "Depois")}</div>`;
+  }
+
   function midia(p) {
+    if (p.fotoCard && p.fotoCard.src) return comparacao(p);
     if (!p.foto) return monograma(p);
     return `<img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" data-id="${esc(p.id)}">`;
   }
@@ -373,7 +392,28 @@
 
   window.CardapioApp = { abrirDetalhes, fecharDetalhes, midia, formatarPreco, esc, atualizarInert, celular };
 
+  // Atualização: quando sai uma versão nova, ela é baixada e a página
+  // recarrega sozinha num momento em que ninguém está lendo (ao abrir,
+  // na tela de descanso ou quando o app volta para a frente).
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    const tinhaVersaoAnterior = !!navigator.serviceWorker.controller;
+    let recarregou = false;
+    const recarregar = () => { if (!recarregou) { recarregou = true; location.reload(); } };
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!tinhaVersaoAnterior) return; // primeira instalação: nada a recarregar
+      const descanso = window.CardapioDescanso;
+      if (performance.now() < 20000 || document.hidden || (descanso && descanso.aberto())) recarregar();
+      else {
+        document.addEventListener("descanso:mostrou", recarregar, { once: true });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) recarregar(); }, { once: true });
+      }
+    });
+    addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").then((reg) => {
+        reg.update().catch(() => {});
+        // o tablet fica aberto o dia todo: procura versão nova a cada 30 min
+        setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
+      }).catch(() => {});
+    });
   }
 })();
